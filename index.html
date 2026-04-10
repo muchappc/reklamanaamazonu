@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reklama na Amazonu – průvodce pro české prodejce</title>
+<meta name="description" content="Praktický průvodce Amazon PPC, Sponsored Products a DSP pro české e-shopy a prodejce. Žádný bullshit, jen fungující strategie.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --card: #1c1c1c;
+    --accent: #FF6B2B;
+    --text: #f0ede8;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; background: rgba(13,13,13,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .logo { font-family: var(--font-head); font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  nav a:hover { color: var(--text); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-cta { background: var(--accent); color: #fff !important; padding: 0.5rem 1.25rem; border-radius: 6px; font-weight: 500; }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 2.5rem 5rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(255,107,43,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%); }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,107,43,0.12); border: 1px solid rgba(255,107,43,0.3); color: var(--accent); font-size: 0.8rem; font-weight: 500; padding: 0.35rem 0.85rem; border-radius: 100px; margin-bottom: 2rem; width: fit-content; animation: fadeUp 0.6s ease both; }
+  .hero-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  h1 { font-family: var(--font-head); font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; max-width: 800px; margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.1s ease both; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 540px; margin-bottom: 2.5rem; font-weight: 300; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { display: inline-block; background: var(--accent); color: #fff; padding: 0.9rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: transform 0.15s, opacity 0.15s; }
+  .btn-primary:hover { transform: translateY(-1px); opacity: 0.9; }
+  .btn-ghost { display: inline-block; border: 1px solid var(--border); color: var(--text); padding: 0.9rem 2rem; border-radius: 8px; text-decoration: none; font-size: 0.95rem; transition: border-color 0.2s; }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 5rem; border-top: 1px solid var(--border); padding-top: 2.5rem; animation: fadeUp 0.6s 0.4s ease both; }
+  .stat-val { font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+  section { padding: 6rem 2.5rem; }
+  .section-tag { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1rem; }
+  .section-intro { color: var(--muted); max-width: 560px; font-size: 1.05rem; margin-bottom: 3.5rem; }
+  #topics { background: var(--surface); }
+  .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .topic-card { background: var(--card); padding: 2rem; transition: background 0.2s; }
+  .topic-card:hover { background: #222; }
+  .topic-icon { width: 44px; height: 44px; background: rgba(255,107,43,0.1); border: 1px solid rgba(255,107,43,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 1.25rem; }
+  .topic-card h3 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .topic-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; max-width: 1100px; }
+  .about-list { list-style: none; margin-top: 1.5rem; }
+  .about-list li { padding: 1rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); display: flex; gap: 0.75rem; }
+  .about-list li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+  .about-highlight { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 2rem; margin-top: 2rem; }
+  .about-highlight p { font-size: 1rem; line-height: 1.7; }
+  .about-highlight cite { display: block; margin-top: 0.75rem; font-size: 0.8rem; color: var(--muted); font-style: normal; }
+  #articles { background: var(--surface); }
+  .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .article-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .article-card:hover { border-color: rgba(255,107,43,0.4); transform: translateY(-2px); }
+  .article-thumb { height: 140px; background: linear-gradient(135deg, rgba(255,107,43,0.1) 0%, rgba(255,107,43,0.03) 100%); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border-bottom: 1px solid var(--border); }
+  .article-body { padding: 1.5rem; }
+  .article-cat { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .article-card h3 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; line-height: 1.4; margin-bottom: 0.5rem; }
+  .article-card p { font-size: 0.825rem; color: var(--muted); }
+  .article-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .article-meta span { font-size: 0.75rem; color: var(--muted); }
+  .article-meta a { font-size: 0.75rem; color: var(--accent); text-decoration: none; }
+  .articles-cta { margin-top: 2.5rem; text-align: center; }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; max-width: 1000px; }
+  .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-perks { display: flex; flex-direction: column; gap: 1rem; }
+  .perk { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .perk-icon { width: 32px; height: 32px; flex-shrink: 0; background: rgba(255,107,43,0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .perk-text strong { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.15rem; }
+  .perk-text span { font-size: 0.8rem; color: var(--muted); }
+  form { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-bottom: 0.4rem; }
+  input, textarea, select { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); padding: 0.75rem 1rem; border-radius: 8px; font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+  input::placeholder, textarea::placeholder { color: #444; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { min-height: 110px; resize: vertical; }
+  select option { background: #1c1c1c; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 1rem; border-radius: 8px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; cursor: pointer; margin-top: 0.5rem; transition: opacity 0.2s; }
+  .submit-btn:hover { opacity: 0.88; }
+  .form-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
+  footer { border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  .footer-logo { font-family: var(--font-head); font-weight: 800; font-size: 0.95rem; }
+  .footer-logo span { color: var(--accent); }
+  .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1e1e1e; border: 1px solid rgba(255,107,43,0.4); border-radius: 10px; padding: 1rem 1.5rem; font-size: 0.875rem; color: var(--text); transform: translateY(100px); opacity: 0; transition: all 0.4s ease; z-index: 999; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 4rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="toast" id="toast">✓ Zpráva odeslána! Ozveme se do 24 hodin.</div>
+<nav>
+  <div class="logo">Reklama<span>NaAmazonu</span>.cz</div>
+  <div class="nav-links">
+    <a href="#topics">Témata</a>
+    <a href="#articles">Články</a>
+    <a href="#about">O blogu</a>
+    <a href="#kontakt" class="nav-cta">Kontakt</a>
+  </div>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag"><div class="hero-dot"></div>Průvodce Amazon reklamou v češtině</div>
+  <h1>Prodávejte víc<br>na <em>Amazonu</em><br>s chytrou reklamou</h1>
+  <p class="hero-sub">Praktický průvodce Amazon PPC, Sponsored Products a DSP pro české e-shopy a prodejce. Žádný bullshit, jen fungující strategie.</p>
+  <div class="hero-actions">
+    <a href="#articles" class="btn-primary">Číst články</a>
+    <a href="#kontakt" class="btn-ghost">Poradit se zdarma</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">3×</div><div class="stat-label">průměrný nárůst prodejů<br>po optimalizaci kampaní</div></div>
+    <div><div class="stat-val">Amazon Ads</div><div class="stat-label">nejrychleji rostoucí<br>reklamní platforma v EU</div></div>
+    <div><div class="stat-val">CZ/SK</div><div class="stat-label">obsah primárně pro<br>český a slovenský trh</div></div>
+  </div>
+</section>
+<section id="topics">
+  <div class="section-tag">Co zde najdete</div>
+  <h2>Témata, která pokrýváme</h2>
+  <p class="section-intro">Od základů Amazon reklamy až po pokročilé strategie – vše srozumitelně a v češtině.</p>
+  <div class="topics-grid">
+    <div class="topic-card"><div class="topic-icon">🎯</div><h3>Sponsored Products</h3><p>Jak nastavit, optimalizovat a škálovat produktové kampaně. Bidding, keyword targeting, match typy.</p></div>
+    <div class="topic-card"><div class="topic-icon">🏷️</div><h3>Sponsored Brands</h3><p>Brand awareness a tvorba kreativ pro brand kampaně. Store spotlight a video reklamy.</p></div>
+    <div class="topic-card"><div class="topic-icon">📊</div><h3>Analýza a ACOS</h3><p>Jak číst reporty, snižovat ACOS a zvyšovat ROAS. Klíčové metriky, které skutečně záleží.</p></div>
+    <div class="topic-card"><div class="topic-icon">🔍</div><h3>Keyword research</h3><p>Nástroje a postupy pro hledání správných klíčových slov. Helium 10, Jungle Scout a volné alternativy.</p></div>
+    <div class="topic-card"><div class="topic-icon">🌍</div><h3>Amazon.de pro Čechy</h3><p>Specifika německého trhu, překlad listingů a jak uspět jako český prodejce na Amazon.de.</p></div>
+    <div class="topic-card"><div class="topic-icon">⚙️</div><h3>Automatizace kampaní</h3><p>Pravidla, bulk operace a nástroje pro správu větších Amazon účtů bez zbytečné ruční práce.</p></div>
+  </div>
+</section>
+<section id="articles">
+  <div class="section-tag">Nejnovější</div>
+  <h2>Články a návody</h2>
+  <p class="section-intro">Připravujeme obsah – přihlaste se k odběru nebo nás kontaktujte.</p>
+  <div class="articles-grid">
+    <div class="article-card"><div class="article-thumb">🚀</div><div class="article-body"><div class="article-cat">Začínáme</div><h3>Jak spustit první Amazon PPC kampaň krok za krokem</h3><p>Kompletní průvodce pro naprosté začátečníky – od vytvoření účtu až po první prodeje.</p><div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div></div></div>
+    <div class="article-card"><div class="article-thumb">📉</div><div class="article-body"><div class="article-cat">Optimalizace</div><h3>5 důvodů, proč váš ACOS je příliš vysoký (a jak to opravit)</h3><p>Nejčastější chyby českých prodejců na Amazonu a jak je systematicky odstranit.</p><div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div></div></div>
+    <div class="article-card"><div class="article-thumb">🔑</div><div class="article-body"><div class="article-cat">Keyword research</div><h3>Helium 10 vs Jungle Scout: který nástroj se vyplatí pro český trh?</h3><p>Srovnání dvou nejpopulárnějších nástrojů pro Amazon prodejce s důrazem na cenovou efektivitu.</p><div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div></div></div>
+  </div>
+  <div class="articles-cta"><a href="#kontakt" class="btn-ghost">Chci být informován o nových článcích</a></div>
+</section>
+<section id="about" style="background: var(--surface);">
+  <div class="about-inner">
+    <div>
+      <div class="section-tag">O blogu</div>
+      <h2>Proč ReklamaNaAmazonu.cz?</h2>
+      <p style="color: var(--muted); margin-bottom: 1.5rem;">Amazon Ads jsou složitý ekosystém. Anglický obsah je přeplněný, ale česky se o Amazon reklamě téměř nepíše.</p>
+      <ul class="about-list">
+        <li>Obsah primárně pro české a slovenské prodejce</li>
+        <li>Zaměřujeme se na Amazon.de – nejdůležitější trh pro ČR a SK</li>
+        <li>Praktické návody, ne teoretické obecnosti</li>
+        <li>Affiliate doporučení pouze nástrojů, které skutečně fungují</li>
+        <li>Žádná zbytečná omáčka – jen to, co potřebujete vědět</li>
+      </ul>
+    </div>
+    <div>
+      <div class="about-highlight">
+        <p>„Amazon je v Německu jedním z největších reklamních kanálů – a čeští prodejci ho stále masivně podceňují. Přitom správně nastavená PPC kampaň dokáže během 30 dnů zdvojnásobit počet objednávek."</p>
+        <cite>— ReklamaNaAmazonu.cz</cite>
+      </div>
+      <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px;">
+        <div class="section-tag" style="margin-bottom: 0.5rem;">Mapa obsahu</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+          <span style="font-size: 0.75rem; background: rgba(255,107,43,0.1); border: 1px solid rgba(255,107,43,0.2); color: var(--accent); padding: 0.3rem 0.7rem; border-radius: 100px;">Sponsored Products</span>
+          <span style="font-size: 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 100px;">DSP</span>
+          <span style="font-size: 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 100px;">ACOS / ROAS</span>
+          <span style="font-size: 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 100px;">Keyword targeting</span>
+          <span style="font-size: 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 100px;">Amazon.de</span>
+          <span style="font-size: 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 100px;">Helium 10</span>
+          <span style="font-size: 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 100px;">Listing optimalizace</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="kontakt">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-tag">Kontakt</div>
+      <h2>Poraďte se s námi</h2>
+      <p>Máte dotaz k Amazon reklamě, chcete konzultaci nebo chcete být informováni o nových článcích? Napište nám.</p>
+      <div class="contact-perks">
+        <div class="perk"><div class="perk-icon">⚡</div><div class="perk-text"><strong>Rychlá odpověď</strong><span>Odpovídáme do 24 hodin v pracovních dnech</span></div></div>
+        <div class="perk"><div class="perk-icon">🎯</div><div class="perk-text"><strong>Bezplatná úvodní konzultace</strong><span>30 minut zdarma pro nové kontakty</span></div></div>
+        <div class="perk"><div class="perk-icon">📧</div><div class="perk-text"><strong>Newsletter</strong><span>Nové články a tipy přímo do e-mailu</span></div></div>
+      </div>
+    </div>
+    <form id="contactForm" action="https://formspree.io/f/TVUJ_KOD" method="POST">
+      <div class="form-row">
+        <div class="form-group"><label>Jméno</label><input type="text" name="jmeno" placeholder="Jan Novák" required></div>
+        <div class="form-group"><label>E-mail</label><input type="email" name="email" placeholder="jan@firma.cz" required></div>
+      </div>
+      <div class="form-group"><label>Firma / e-shop (nepovinné)</label><input type="text" name="firma" placeholder="Váš e-shop nebo značka"></div>
+      <div class="form-group">
+        <label>Téma dotazu</label>
+        <select name="tema">
+          <option value="">Vyberte téma…</option>
+          <option>Chci začít s Amazon reklamou</option>
+          <option>Mám aktivní kampaně, chci optimalizovat</option>
+          <option>Zajímá mě Amazon.de pro náš trh</option>
+          <option>Chci dostávat nové články</option>
+          <option>Jiné</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Zpráva</label><textarea name="zprava" placeholder="Popište váš dotaz nebo situaci…"></textarea></div>
+      <button type="submit" class="submit-btn">Odeslat zprávu →</button>
+      <p class="form-note">Vaše údaje neposkytujeme třetím stranám. Soukromí je pro nás priorita.</p>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">Reklama<span>NaAmazonu</span>.cz</div>
+  <p>© 2025 ReklamaNaAmazonu.cz — Průvodce Amazon reklamou pro český trh</p>
+  <p style="font-size: 0.75rem;">Amazon je ochranná známka Amazon.com, Inc. Nejsme s Amazonem žádným způsobem přidruženi.</p>
+</footer>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    this.reset();
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.topic-card, .article-card').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(16px)'; el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
