@@ -4,25 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reklama na Amazonu – průvodce pro české prodejce</title>
-<meta name="description" content="Praktický průvodce Amazon PPC, Sponsored Products a DSP pro české e-shopy a prodejce.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg: #FAFAF8;
-  --white: #ffffff;
-  --accent: #E8682A;
-  --accent-light: #FDF0E8;
-  --text: #1A1A1A;
-  --muted: #6B6B6B;
-  --light: #F2F0EC;
-  --border: #E8E5E0;
-  --font-head: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', sans-serif;
+  --bg: #FAFAF8; --white: #ffffff; --accent: #E8682A; --accent-light: #FDF0E8;
+  --text: #1A1A1A; --muted: #6B6B6B; --light: #F2F0EC; --border: #E8E5E0;
+  --font-head: 'Playfair Display', Georgia, serif; --font-body: 'Inter', sans-serif;
 }
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
-
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; background: rgba(250,250,248,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
 .logo { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; color: var(--text); }
 .logo span { color: var(--accent); }
@@ -30,7 +21,6 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; a
 .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
 .nav-links a:hover { color: var(--text); }
 .nav-cta { background: var(--accent) !important; color: #fff !important; padding: 0.55rem 1.4rem !important; border-radius: 100px !important; font-weight: 500 !important; }
-
 .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 9rem 3rem 5rem; max-width: 1200px; margin: 0 auto; }
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; animation: fadeUp 0.7s ease both; }
 .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); display: block; }
@@ -46,14 +36,12 @@ h1 em { font-style: italic; color: var(--accent); }
 .stat-val { font-family: var(--font-head); font-size: 2.2rem; font-weight: 500; }
 .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.5; }
 @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
-
 section { padding: 6rem 3rem; }
 .container { max-width: 1200px; margin: 0 auto; }
 .section-eyebrow { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
 .section-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--accent); display: block; }
 h2 { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1rem; }
 .section-intro { color: var(--muted); max-width: 540px; font-size: 1.05rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.8; }
-
 #topics { background: var(--white); }
 .topics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .topic-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 2.25rem; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
@@ -61,7 +49,6 @@ h2 { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.2rem); font-we
 .topic-num { font-size: 0.7rem; font-weight: 500; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 1.25rem; }
 .topic-card h3 { font-family: var(--font-head); font-size: 1.15rem; font-weight: 500; margin-bottom: 0.6rem; line-height: 1.3; }
 .topic-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
-
 #about { background: var(--bg); }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
 .about-list { list-style: none; margin-top: 2rem; }
@@ -75,7 +62,6 @@ h2 { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.2rem); font-we
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tag { font-size: 0.78rem; background: var(--light); border: 1px solid var(--border); color: var(--muted); padding: 0.35rem 0.85rem; border-radius: 100px; }
 .tag.active { background: var(--accent-light); border-color: rgba(232,104,42,0.3); color: var(--accent); }
-
 #articles { background: var(--white); }
 .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .article-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
@@ -89,7 +75,6 @@ h2 { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.2rem); font-we
 .article-meta span { font-size: 0.75rem; color: var(--muted); }
 .article-meta a { font-size: 0.75rem; color: var(--accent); text-decoration: none; font-weight: 500; }
 .articles-cta { margin-top: 3rem; text-align: center; }
-
 #kontakt { background: var(--bg); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6rem; align-items: start; }
 .contact-info p { color: var(--muted); margin-bottom: 2.5rem; font-weight: 300; line-height: 1.8; }
@@ -110,30 +95,16 @@ select option { background: var(--white); }
 .submit-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 1rem; border-radius: 100px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; cursor: pointer; margin-top: 0.5rem; transition: opacity 0.2s, transform 0.15s; }
 .submit-btn:hover { opacity: 0.88; transform: translateY(-1px); }
 .form-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
-
 footer { background: var(--text); padding: 2.5rem 3rem; }
 .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .footer-logo { font-family: var(--font-head); font-weight: 500; font-size: 1rem; color: #fff; }
 .footer-logo span { color: var(--accent); }
 footer p { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
-
 .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.5rem; font-size: 0.875rem; color: var(--text); box-shadow: 0 8px 32px rgba(0,0,0,0.1); transform: translateY(100px); opacity: 0; transition: all 0.4s ease; z-index: 999; }
 .toast.show { transform: translateY(0); opacity: 1; }
 .toast strong { color: var(--accent); }
-
-@media (max-width: 900px) {
-  .topics-grid, .articles-grid { grid-template-columns: 1fr; }
-  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-}
-@media (max-width: 768px) {
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  section { padding: 4rem 1.5rem; }
-  .hero { padding: 7rem 1.5rem 4rem; }
-  .hero-stats { gap: 2rem; flex-wrap: wrap; }
-  .form-row { grid-template-columns: 1fr; }
-  .footer-inner { flex-direction: column; text-align: center; }
-}
+@media (max-width: 900px) { .topics-grid, .articles-grid { grid-template-columns: 1fr; } .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; } }
+@media (max-width: 768px) { nav { padding: 1rem 1.5rem; } .nav-links { display: none; } section { padding: 4rem 1.5rem; } .hero { padding: 7rem 1.5rem 4rem; } .hero-stats { gap: 2rem; flex-wrap: wrap; } .form-row { grid-template-columns: 1fr; } .footer-inner { flex-direction: column; text-align: center; } }
 </style>
 </head>
 <body>
@@ -187,33 +158,9 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
     <h2>Články a návody</h2>
     <p class="section-intro">Připravujeme obsah – přihlaste se k odběru nebo nás kontaktujte.</p>
     <div class="articles-grid">
-      <div class="article-card">
-        <div class="article-thumb">🚀</div>
-        <div class="article-body">
-          <div class="article-cat">Začínáme</div>
-          <h3>Jak spustit první Amazon PPC kampaň krok za krokem</h3>
-          <p>Kompletní průvodce pro naprosté začátečníky – od vytvoření účtu až po první prodeje.</p>
-          <div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div>
-        </div>
-      </div>
-      <div class="article-card">
-        <div class="article-thumb">📉</div>
-        <div class="article-body">
-          <div class="article-cat">Optimalizace</div>
-          <h3>5 důvodů, proč váš ACOS je příliš vysoký (a jak to opravit)</h3>
-          <p>Nejčastější chyby českých prodejců na Amazonu a jak je systematicky odstranit.</p>
-          <div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div>
-        </div>
-      </div>
-      <div class="article-card">
-        <div class="article-thumb">🔑</div>
-        <div class="article-body">
-          <div class="article-cat">Keyword research</div>
-          <h3>Helium 10 vs Jungle Scout: který nástroj se vyplatí?</h3>
-          <p>Srovnání dvou nejpopulárnějších nástrojů pro Amazon prodejce s důrazem na cenovou efektivitu.</p>
-          <div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div>
-        </div>
-      </div>
+      <div class="article-card"><div class="article-thumb">🚀</div><div class="article-body"><div class="article-cat">Začínáme</div><h3>Jak spustit první Amazon PPC kampaň krok za krokem</h3><p>Kompletní průvodce pro naprosté začátečníky – od vytvoření účtu až po první prodeje.</p><div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div></div></div>
+      <div class="article-card"><div class="article-thumb">📉</div><div class="article-body"><div class="article-cat">Optimalizace</div><h3>5 důvodů, proč váš ACOS je příliš vysoký (a jak to opravit)</h3><p>Nejčastější chyby českých prodejců na Amazonu a jak je systematicky odstranit.</p><div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div></div></div>
+      <div class="article-card"><div class="article-thumb">🔑</div><div class="article-body"><div class="article-cat">Keyword research</div><h3>Helium 10 vs Jungle Scout: který nástroj se vyplatí?</h3><p>Srovnání dvou nejpopulárnějších nástrojů pro Amazon prodejce s důrazem na cenovou efektivitu.</p><div class="article-meta"><span>Připravujeme</span><a href="#kontakt">Upozornit →</a></div></div></div>
     </div>
     <div class="articles-cta"><a href="#kontakt" class="btn-ghost">Chci být informován o nových článcích</a></div>
   </div>
@@ -306,10 +253,21 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
 <script>
 document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  const toast = document.getElementById('toast');
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 4000);
-  this.reset();
+  const form = this;
+  fetch(form.action, {
+    method: 'POST',
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(response => {
+    if (response.ok) {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+      form.reset();
+    } else {
+      alert('Něco se pokazilo, zkuste to prosím znovu.');
+    }
+  });
 });
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
